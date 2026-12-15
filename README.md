@@ -29,9 +29,9 @@ Public [NYC Open Data 311](https://data.nyc.gov/d/erm2-nwe9) records filtered to
 
 After downloading and opening [dashboard.html](dashboard.html) in your browser:
 
-1. **Season:** pick **Compare seasons** to line up October through May in both years.
+1. **Season:** pick **Both seasons** to line up October through May in both years.
 2. **Borough:** switch from **All boroughs** to **Bronx**, then **Brooklyn**, and compare the shapes.
-3. **Measure:** choose **Missing closure-date share** to compare documentation coverage instead of complaint volume. Look at counts as well as percentages, especially for small groups.
+3. **Measure:** choose **Missing closure date (%)** to compare documentation coverage instead of complaint volume. Look at counts as well as percentages, especially for small groups.
 
 ## How the KPIs work
 
