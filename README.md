@@ -23,3 +23,25 @@
 
 ## Scope
 Public [NYC Open Data 311](https://data.nyc.gov/d/erm2-nwe9) records filtered to HPD, Problem = Heat/Hot Water, October–May for two consecutive seasons. Created month and borough are the only dimensions. Nonstandard boroughs roll into Unspecified. The API returns aggregate counts rather than addresses or individual records. Data can be revised after extraction.
+
+
+## Try it in three clicks
+
+After downloading and opening [dashboard.html](dashboard.html) in your browser:
+
+1. **Season:** pick **Compare seasons** to line up October through May in both years.
+2. **Borough:** switch from **All boroughs** to **Bronx**, then **Brooklyn**, and compare the shapes.
+3. **Measure:** choose **Missing closure-date share** to compare documentation coverage instead of complaint volume. Look at counts as well as percentages, especially for small groups.
+
+## How the KPIs work
+
+| KPI | Calculation | What it does not mean |
+| --- | --- | --- |
+| Requests | Count of 311 records created in the selected period | Unique buildings, households, or outages |
+| With a closure date | Count of records with a populated administrative closure date | Verified repair or restored heat |
+| Without a closure date | Requests minus records with a closure date | Requests confirmed to still be open |
+| Missing closure-date share | Sum of missing dates divided by sum of requests in the selection | A simple average of borough rates or a service-quality score |
+
+**Data check:** The 82 aggregate rows reconcile to 622,251 requests. In both seasons, requests with a date plus requests without a date equal total requests. See the [audit record](audit.json) for the independently queried totals and snapshot date.
+
+**Decision this supports:** Identify where and when records deserve a closer audit before using them for a response-time KPI. A next step is to validate a sample against inspection or other public HPD records, not to rank boroughs by repair performance.
