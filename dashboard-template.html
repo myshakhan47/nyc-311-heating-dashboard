@@ -1,0 +1,47 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NYC 311 | Heat &amp; Hot Water</title>
+<style>
+:root{color:#142f3b;background:#eff5f3;font:17px/1.5 system-ui,sans-serif}*{box-sizing:border-box}body{margin:0}header{background:#102536;color:#fff;padding:2.7rem 1.2rem 3.1rem}header div,main{max-width:960px;margin:auto}header small{font-weight:800;letter-spacing:.12em;color:#9be5d1}h1{font-size:clamp(2rem,6vw,3.4rem);margin:.15rem 0;line-height:1.08}h2{line-height:1.2}header p{color:#d3e7e7;margin-bottom:0}main{padding:1.25rem}.panel,.kpi{background:#fff;border:1px solid #cbded9;border-radius:16px;padding:1rem;margin-top:1rem}.filters{display:flex;flex-wrap:wrap;gap:1rem}.filters label{display:grid;gap:.2rem;font-weight:700}select{padding:.55rem;background:#f8fbfa;color:inherit;border:1px solid #66847e;border-radius:9px;font:inherit;max-width:100%}.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.65rem}.kpi strong{display:block;color:#11695e;font-size:1.75rem}.kpi span,.note{color:#3e5960}.warn{border-left:5px solid #147569;background:#e0f2ec;padding:.8rem 1rem;margin:1.2rem 0}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th,td{border-bottom:1px solid #d7e4df;padding:.5rem;text-align:right}th:first-child,td:first-child{text-align:left}.scroll{overflow-x:auto}a{color:#066a5f}p,a,td{overflow-wrap:break-word}.barrow{display:grid;grid-template-columns:75px 1fr 90px;align-items:center;gap:.45rem;margin:.45rem 0;font-variant-numeric:tabular-nums}.track{background:#e4f0eb;border-radius:8px;height:18px;overflow:hidden}.fill{background:#177e71;height:100%;min-width:0}.barrow strong{text-align:right}@media(max-width:430px){main{padding:.8rem}.panel{padding:.75rem}.barrow{grid-template-columns:61px 1fr 68px;font-size:.86rem}}
+</style>
+<header><div><small>PUBLIC DATA / OPERATIONS ANALYTICS</small><h1>NYC 311: Heat &amp; Hot Water</h1><p>How many requests were logged, and how often is a closure date recorded?</p></div></header>
+<main>
+<section class="filters" aria-label="Filters">
+<label>Heating season<select id="season"><option value="all">Both seasons</option><option value="2024-25">2024–25</option><option value="2025-26">2025–26</option></select></label>
+<label>Borough<select id="borough"><option value="all">All boroughs</option><option>Bronx</option><option>Brooklyn</option><option>Manhattan</option><option>Queens</option><option>Staten Island</option><option>Unspecified</option></select></label>
+<label>Chart measure<select id="metric"><option value="requests">Requests</option><option value="without">Missing closure date (%)</option></select></label>
+</section>
+<section class="kpis" aria-label="Selected totals" aria-live="polite">
+<div class="kpi"><strong id="requests"></strong><span>Requests logged</span></div>
+<div class="kpi"><strong id="with"></strong><span>With a closure date</span></div>
+<div class="kpi"><strong id="without"></strong><span>Without a closure date</span></div>
+</section>
+<p class="warn"><strong>Read this first:</strong> One request is not one outage. A closure date does not prove heat or hot water was restored. A missing date does not by itself prove a request is still open.</p>
+<section class="panel"><h2 id="charttitle"></h2><p class="note" id="scale"></p><div id="chart" aria-labelledby="charttitle"></div></section>
+<section class="panel"><h2>Season summary for your selection</h2><div class="scroll"><table><thead><tr><th scope="col">Season</th><th scope="col">Logged</th><th scope="col">With date</th><th scope="col">Without date</th><th scope="col">Missing share</th></tr></thead><tbody id="totals"></tbody></table></div></section>
+<section class="panel"><h2>Evidence and limits</h2><p>Source: <a href="https://data.nyc.gov/d/erm2-nwe9">NYC Open Data, 311 Service Requests from 2020 to Present</a>. HPD requests with Problem = Heat/Hot Water, October–May of two consecutive heating seasons. Month is based on request creation. Snapshot: __EXTRACT__. Aggregates only.</p><p><a href="https://comptroller.nyc.gov/reports/turn-up-the-heat/">NYC Comptroller process report</a> explains how linked requests can close together and why closure need not equal repair. The dashboard does not compare 72-hour closure times or inspect rates; those are separate research questions.</p></section>
+</main>
+<script id="data" type="application/json">__DATA__</script>
+<script>
+const nf=new Intl.NumberFormat('en-US');
+const pf=new Intl.NumberFormat('en-US',{style:'percent',minimumFractionDigits:1,maximumFractionDigits:2});
+const $=id=>document.getElementById(id);
+const rows=JSON.parse($('data').textContent);
+const zero=()=>({requests:0,with:0,without:0});
+function sum(rr){return rr.reduce((a,r)=>({requests:a.requests+r.requests,with:a.with+r.with,without:a.without+r.without}),zero());}
+function groups(rr,key){const g=new Map();for(const r of rr){if(!g.has(r[key]))g.set(r[key],[]);g.get(r[key]).push(r);}return [...g.entries()].sort(([a],[b])=>a.localeCompare(b));}
+const month=m=>new Date(m+'T00:00:00Z').toLocaleDateString('en-US',{month:'short',year:'2-digit',timeZone:'UTC'});
+const share=r=>r.requests ? r.without/r.requests : 0;
+function render(){
+ const a=$('season').value,b=$('borough').value,percent=$('metric').value==='without';
+ const f=rows.filter(r=>(a==='all'||r.season===a)&&(b==='all'||r.borough===b));
+ const t=sum(f), g=groups(f,'month').map(([m,v])=>[m,sum(v)]);
+ for(const k of ['requests','with','without'])$(k).textContent=nf.format(t[k]);
+ const fn=percent?share:r=>r.requests, label=percent?v=>pf.format(v):v=>nf.format(v), max=Math.max(percent?.01:1,...g.map(([,v])=>fn(v)));
+ $('charttitle').textContent=percent?'Missing closure-date share, by month':'Requests logged, by month';
+ $('scale').textContent=g.length?'Bars start at zero. Scale maximum: '+label(max)+'.':'No records in this selection.';
+ $('chart').innerHTML=g.map(([m,v])=>'<div class="barrow"><span>'+month(m)+'</span><span class="track" aria-hidden="true"><span class="fill" style="display:block;width:'+(100*fn(v)/max)+'%"></span></span><strong>'+label(fn(v))+'</strong></div>').join('');
+ $('totals').innerHTML=groups(f,'season').map(([s,v])=>'<tr><th scope="row">'+s+'</th><td>'+nf.format(v.requests)+'</td><td>'+nf.format(v.with)+'</td><td>'+nf.format(v.without)+'</td><td>'+pf.format(share(v))+'</td></tr>').join('');
+}
+for(const k of ['season','borough','metric'])$(k).addEventListener('change',render);
+render();
+</script></html>

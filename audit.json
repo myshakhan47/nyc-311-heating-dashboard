@@ -1,0 +1,22 @@
+{
+  "dataset": "erm2-nwe9",
+  "extract_utc": "2026-12-15T04:47:09+00:00",
+  "aggregation": "Month of creation and borough; no individual records downloaded.",
+  "validated_group_count": 82,
+  "independent_totals": [
+    {
+      "season": "2024-25",
+      "start_inclusive": "2024-10-01",
+      "end_exclusive": "2025-06-01",
+      "requests": 280427,
+      "closed_dates": 276186
+    },
+    {
+      "season": "2025-26",
+      "start_inclusive": "2025-10-01",
+      "end_exclusive": "2026-06-01",
+      "requests": 341824,
+      "closed_dates": 330675
+    }
+  ]
+}
