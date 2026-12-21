@@ -57,3 +57,11 @@ Multiple complaints can come from the same building. The historical table concer
 Would borough comparisons change if we counted one reporting building per day instead of every request? Start with a small pilot, check building identifier coverage by borough and month, and compare request counts with building-day and building-week counts on the same eligible records. Report rank changes and excluded shares. A building-day can combine separate incidents or split a prolonged outage. Publish only aggregates.
 
 For closure comparisons, separately measure the share with a valid closure recorded within 30 days of creation among requests with at least 30 days of follow-up. This requires timestamps beyond the current aggregates. Neither test is complete.
+
+## Historical building concentration
+
+**Source.** NYC Comptroller, [Turn Up the Heat](https://comptroller.nyc.gov/reports/turn-up-the-heat/), table “Complaints Received by Building in a Heat Season,” accessed December 20, 2026. The [20 published counts](building_counts.csv) are transposed into one row per season. Each entry counts buildings with complaints in that frequency range. The first range starts at one because the denominator excludes buildings with zero complaints.
+
+**Exploratory calculation.** In 2021–22, 1,078 of 25,540 reporting buildings (4.22%) had more than 20 complaints each. Multiplying by the smallest possible count of 21 gives a floor of 22,638 complaints, approximately 16.76% of the published total of 135,041. The exact share is unknown. This illustrates why counting buildings may change the picture. It cannot establish how many outages occurred or explain missing dates in later seasons.
+
+**Verification.** Run [check_buildings.py](check_buildings.py) with Python 3. It reconciles all four bins with [published annual building totals](historical.csv) and checks the implied minimum against complaint totals. The same building may recur across years. No individual records were added. AI assistance was used for transcription, coding and drafting. Independently verify against the source before manuscript submission.
