@@ -65,3 +65,21 @@ For closure comparisons, separately measure the share with a valid closure recor
 **Exploratory calculation.** In 2021–22, 1,078 of 25,540 reporting buildings (4.22%) had more than 20 complaints each. Multiplying by the smallest possible count of 21 gives a floor of 22,638 complaints, approximately 16.76% of the published total of 135,041. The exact share is unknown. This illustrates why counting buildings may change the picture. It cannot establish how many outages occurred or explain missing dates in later seasons.
 
 **Verification.** Run [check_buildings.py](check_buildings.py) with Python 3. It reconciles all four bins with [published annual building totals](historical.csv) and checks the implied minimum against complaint totals. The same building may recur across years. No individual records were added. AI assistance was used for transcription, coding and drafting. Independently verify against the source before manuscript submission.
+
+## HPD workload context • FY2022–FY2026
+
+**How much of the increase in emergency workload involved heat or hot water?** From FY2025 to FY2026, the count of unique emergency problems requiring HPD response rose by 45,429. Heat and hot water accounted for 26,786 of those additional problems (58.96%). This exploratory calculation describes the mix of problems, not staff hours.
+
+| Fiscal year | Heat and hot water problems requiring response | Share of emergency problems requiring response | Median days to first inspection for heat and hot water |
+|---|---:|---:|---:|
+| 2022 | 131,603 | 43.77% | 2.1 |
+| 2023 | 133,274 | 43.94% | 2.0 |
+| 2024 | 144,134 | 41.10% | 1.6 |
+| 2025 | 161,773 | 45.31% | 1.9 |
+| 2026 | 188,559 | 46.85% | 2.0 |
+
+**Source and units.** [NYC Mayor’s Management Report, FY2026, HPD](https://www.nyc.gov/assets/operations/downloads/pdf/mmr2026/hpd.pdf), Goal 1a performance indicators, actuals for emergency problems requiring response, emergency problems closed and median time to first inspection. Accessed December 21, 2026. [Transcribed snapshot](hpd_fy2026.csv) contains published fiscal-year aggregates. Heat includes hot water. No separate reuse license was identified in the table.
+
+**Reproduce.** Run [check_hpd.py](check_hpd.py) with Python 3. Heat plus other emergency counts reconcile to each annual total for both measures. Annual shares divide heat problems requiring response by all emergency problems requiring response. The growth contribution divides changes in those same counts. Inspection medians are published values. AI assisted with transcription, code and drafting. Review against the report before academic use.
+
+**Comparison limit.** Keep these fiscal years separate from October–May request cohorts. Annual closure totals do not identify which incoming problems closed. The figures cannot validate the 311 missing-date rate or measure repair time.
