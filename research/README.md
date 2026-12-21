@@ -10,7 +10,7 @@ Publish the coverage rate alongside any time-to-close KPI. Before comparing team
 
 | Request population | 2024–25 | 2025–26 | 2025–26 at earlier weights | Adjusted gap |
 |---|---:|---:|---:|---:|
-| Five boroughs | 1.512% | 3.262% | 3.223% | +1.711 pp |
+| Five boroughs | 1.512% | 3.262% | 3.223% | +1.710 pp |
 | Excluding the Bronx | 1.761% | 2.267% | 2.213% | +0.452 pp |
 
 The second row repeats the calculation after removing the Bronx and recomputing the weights. A smaller gap remains. This sensitivity check does not identify the cause.
@@ -24,6 +24,19 @@ Run `python research/analyze.py` from the repository root. [Python](analyze.py) 
 3. Sum the expected counts and divide by 280,426 earlier requests. Compare with 4,241 / 280,426 and 11,149 / 341,823. The adjustment changes the later estimate by about 0.04 percentage points.
 
 **Limits.** The two seasons had different time to accumulate closures before extraction. Holding calendar month and borough constant leaves differences in follow-up, reporting practices, building mix and repeat requests. Administrative dates cannot establish when heat returned.
+
+## Does one month or borough drive the result?
+
+Run [sensitivity.py](sensitivity.py) after analyze.py to regenerate [all 54 estimates](sensitivity.csv). Each exclusion applies to both seasons and recalculates the earlier weights. Gaps use unrounded rates.
+
+| Exclusion | Positive gaps | Smallest adjusted gap | Largest adjusted gap |
+|---|---:|---:|---:|
+| One month | 8 of 8 | +0.74 pp (February) | +2.48 pp (November) |
+| One borough | 5 of 5 | +0.45 pp (Bronx) | +2.59 pp (Brooklyn) |
+
+Of 40 additional checks that excluded a whole borough and a whole month together, 38 retained a positive gap. Removing the Bronx plus January yielded −0.07 points. Removing the Bronx plus February yielded −0.24 points. Each removes 12 groups, leaving 28. These overlapping descriptive checks change the population and cannot be interpreted as independent trials.
+
+In February alone, Bronx records without closure dates increased from 28 of 15,172 to 2,506 of 20,348. The additional 2,478 records account for 35.9% of the citywide net increase. Check follow-up time and administrative coding before interpreting this as a change in service.
 
 ## Historical context from a separate source
 
