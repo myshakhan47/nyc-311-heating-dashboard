@@ -2,7 +2,11 @@
 
 # NYC 311 | Heat & Hot Water
 
-**Business question:** How many heating requests did NYC record, and how consistently does the administrative data show a closure date?
+**Can citywide response-time reports be compared fairly?** Across 622,251 requests, the share missing a closure date more than doubled. Holding borough and month weights constant barely changed the result. A reporting team should check which requests drop out before comparing response times.
+
+[Read the research brief](research/) · [Inspect the SQL](research/matched.sql) · [Download the interactive dashboard](https://github.com/myshakhan47/nyc-311-heating-dashboard/raw/refs/heads/main/dashboard.html)
+
+[![Missing closure dates rose from 1.51% to 3.26%, or 3.22% after adjustment](research/comparison.svg)](research/)
 
 ![Two-season comparison of request volumes and records without a closure date.](dashboard-preview.png)
 
