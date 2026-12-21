@@ -1,3 +1,5 @@
+[Mysha Fahmida Khan · Analytics portfolio](https://github.com/myshakhan47/workforce-retention-analysis/blob/main/PORTFOLIO.md)
+
 # NYC 311 | Heat & Hot Water
 
 **Business question:** How many heating requests did NYC record, and how consistently does the administrative data show a closure date?
@@ -45,3 +47,18 @@ After downloading and opening [dashboard.html](dashboard.html) in your browser:
 **Data check:** The 82 aggregate rows reconcile to 622,251 requests. In both seasons, requests with a date plus requests without a date equal total requests. See the [audit record](audit.json) for the independently queried totals and snapshot date.
 
 **Decision this supports:** Identify where and when records deserve a closer audit before using them for a response-time KPI. A next step is to validate a sample against inspection or other public HPD records, not to rank boroughs by repair performance.
+
+## Where to start the audit
+
+Citywide, the number of records missing closure dates rose by 6,908. The Bronx accounts for 4,969 of that net change (71.9%). Brooklyn saw more requests but fewer missing dates. Growth in request volume alone does not explain the pattern.
+
+| Borough | Missing share 2024–25 | Missing share 2025–26 | Change in missing count |
+|---|---:|---:|---:|
+| Bronx | 1.08% | 5.16% | +4,969 |
+| Manhattan | 1.31% | 3.43% | +1,952 |
+| Queens | 1.47% | 1.80% | +263 |
+| Brooklyn | 2.28% | 1.52% | −215 |
+| Staten Island | 2.92% | 0.82% | −61 |
+| Unspecified | 0% | 0% | 0 |
+
+Start with the Bronx and Manhattan. Compare records at the same age after creation to check whether the newer season had less time to accumulate closures. The current snapshot cannot resolve that question. Run [audit_by_borough.py](audit_by_borough.py) with Python 3 to verify counts and weighted percentages offline.
