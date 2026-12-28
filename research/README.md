@@ -52,6 +52,10 @@ The NYC Comptroller’s [Turn Up the Heat](https://comptroller.nyc.gov/reports/t
 
 Multiple complaints can come from the same building. The historical table concerns heat complaints, while the current extract covers the combined heat and hot water category. Keep the series separate. Violations and complaints count different events and cannot be paired from totals alone.
 
+## Repeat reporting
+
+[How much could repeated requests change the conclusion?](DUPLICATES.md) The exploratory calculation identifies the break-even point and the data needed to test it.
+
 ## Next research test
 
 Would borough comparisons change if we counted one reporting building per day instead of every request? Start with a small pilot, check building identifier coverage by borough and month, and compare request counts with building-day and building-week counts on the same eligible records. Report rank changes and excluded shares. A building-day can combine separate incidents or split a prolonged outage. Publish only aggregates.
